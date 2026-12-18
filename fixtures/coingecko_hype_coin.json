@@ -1,0 +1,18 @@
+{
+ "id": "hyperliquid",
+ "symbol": "hype",
+ "name": "Hyperliquid",
+ "last_updated": "2026-12-18T01:19:57.000Z",
+ "market_data": {
+  "current_price": {
+   "usd": 62.89
+  },
+  "market_cap": {
+   "usd": 14935038218
+  },
+  "total_volume": {
+   "usd": 853374622
+  },
+  "price_change_percentage_24h": -3.04121
+ }
+}

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidegate — Rebalance Guard for Elysium</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --panel-2: #f1f3f6;
+    --ink: #17202a;
+    --muted: #5a6673;
+    --line: #dde2e8;
+    --allow: #0e7a4b;
+    --allow-bg: #e3f5ec;
+    --reduce: #9a5b00;
+    --reduce-bg: #fdf0d9;
+    --pause: #b3261e;
+    --pause-bg: #fbe5e3;
+    --accent: #1657c9;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --panel: #171d24;
+      --panel-2: #1e2630;
+      --ink: #e9eef4;
+      --muted: #9aa7b5;
+      --line: #2a3440;
+      --allow: #5fd09a;
+      --allow-bg: #123326;
+      --reduce: #f0b35a;
+      --reduce-bg: #3a2b12;
+      --pause: #f28b82;
+      --pause-bg: #3a1a18;
+      --accent: #7fb0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+  header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .wordmark { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+  .wordmark span { color: var(--accent); }
+  .tagline { color: var(--muted); }
+  .badge {
+    margin-left: auto; font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--panel);
+  }
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 860px) { .cols { grid-template-columns: 340px 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 4px; }
+  select, input[type="number"] {
+    width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--ink); font: inherit;
+  }
+  input[type="number"]:disabled, select:disabled { opacity: 0.55; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  button {
+    font: inherit; border-radius: 8px; border: 1px solid var(--line); padding: 9px 12px;
+    background: var(--panel-2); color: var(--ink); cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; width: 100%; margin-top: 14px; padding: 11px; }
+  .quick { display: flex; gap: 6px; margin-top: 6px; }
+  .quick button { flex: 1; padding: 5px 4px; font-size: 12px; }
+  .desc { font-size: 12.5px; color: var(--muted); margin-top: 10px; min-height: 36px; }
+  .decision-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .action {
+    font-size: 26px; font-weight: 800; letter-spacing: 0.02em; border-radius: 10px; padding: 6px 14px;
+  }
+  .action.ALLOW { color: var(--allow); background: var(--allow-bg); }
+  .action.REDUCE { color: var(--reduce); background: var(--reduce-bg); }
+  .action.PAUSE { color: var(--pause); background: var(--pause-bg); }
+  .reason { font-family: var(--mono); font-size: 13px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); }
+  .decision-line { margin-top: 10px; font-size: 16px; }
+  .decision-line strong { font-size: 18px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
+  .metric { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; }
+  .metric .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .metric .v { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .metric .s { font-size: 12px; color: var(--muted); }
+  .meter { height: 5px; background: var(--line); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; background: var(--allow); }
+  .meter.warn > i { background: var(--reduce); }
+  .meter.bad > i { background: var(--pause); }
+  table.book { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+  table.book th { text-align: right; color: var(--muted); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  table.book td { text-align: right; padding: 3px 6px; }
+  table.book td.side { text-align: left; }
+  .bid { color: var(--allow); }
+  .ask { color: var(--pause); }
+  .two { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  .policy { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--panel-2); }
+  table.log { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.log th, table.log td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  table.log td.mono { font-family: var(--mono); font-size: 12px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 14px; line-height: 1.55; }
+  .err { color: var(--pause); }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="wordmark">Tide<span>gate</span></div>
+    <div class="tagline">Rebalance guard for HYPE liquidity on Elysium — EL1Read × CoinGecko</div>
+    <div class="badge">Elysium Precompiles Hackathon · Main track + CoinGecko bounty</div>
+  </header>
+
+  <div class="grid cols">
+    <section class="card" aria-label="Proposal">
+      <h2>Proposal</h2>
+
+      <label for="scenario">Market scenario</label>
+      <select id="scenario"></select>
+      <div class="desc" id="scenarioDesc">Loading scenarios…</div>
+
+      <label for="side">Direction</label>
+      <select id="side">
+        <option value="sell">Sell HYPE → USDC (rebalance overweight inventory)</option>
+        <option value="buy">Buy HYPE with USDC (rebalance underweight)</option>
+      </select>
+
+      <label for="sizeUsd">Requested notional (USD)</label>
+      <input id="sizeUsd" type="number" min="0" step="1000" value="25000">
+      <div class="quick">
+        <button type="button" data-size="5000">$5k</button>
+        <button type="button" data-size="25000">$25k</button>
+        <button type="button" data-size="100000">$100k</button>
+      </div>
+
+      <button class="primary" id="evaluateBtn" type="button">Evaluate rebalance</button>
+      <div class="note" id="modeNote">Live mode uses the Hyperliquid Info API as the off-chain mirror of EL1Read, plus CoinGecko.</div>
+    </section>
+
+    <section class="card" aria-label="Decision">
+      <h2>Guard decision</h2>
+      <div class="decision-head">
+        <span class="action" id="action">—</span>
+        <span class="reason" id="reason">—</span>
+        <span class="sub" id="stamp"></span>
+      </div>
+      <div class="decision-line" id="decisionLine">Pick a scenario and press <em>Evaluate rebalance</em>.</div>
+
+      <div class="metrics" id="metrics"></div>
+    </section>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+    <section class="card" aria-label="Order book">
+      <h2>HyperCore HYPE book (top 8 levels)</h2>
+      <table class="book">
+        <thead><tr><th>Side</th><th>Price</th><th>Size (HYPE)</th><th>Notional</th></tr></thead>
+        <tbody id="bookBody"><tr><td class="side">—</td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <div class="sub" id="bookMeta" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card" aria-label="Policy">
+      <h2>Guard policy</h2>
+      <div class="policy" id="policy"></div>
+      <h2 style="margin-top:16px">CoinGecko quote</h2>
+      <div class="sub" id="cgMeta">—</div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px" aria-label="Decision trace">
+    <h2>Decision trace (this session)</h2>
+    <table class="log">
+      <thead><tr><th>Time</th><th>Scenario</th><th>Request</th><th>Action</th><th>Reason</th><th>Approved</th></tr></thead>
+      <tbody id="logBody"><tr><td colspan="6" class="sub">No decisions yet.</td></tr></tbody>
+    </table>
+    <div class="note">
+      Every on-chain evaluation emits <code>DecisionLogged(assetIndex, side, requestedSizeUsd, approvedSizeUsd, markPrice, cgPrice, divergenceBps, slippageBps, coreTimestamp, action, reason)</code>
+      from <code>TideGuard.sol</code>. This table mirrors that trace in the browser session.
+    </div>
+  </section>
+
+  <div class="note">
+    Status 2026-12-18 — pre-hackathon foundation. EL1Read ABI/address is provisional (official quickstart pending; build window opens 2027-01-21).
+    Live mode reads the Hyperliquid Info API, the same HyperCore book EL1Read serves on-chain; fixture scenarios are recorded 2026-12-18 data.
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const scenarioEl = $('scenario'), descEl = $('scenarioDesc'), sideEl = $('side'), sizeEl = $('sizeUsd');
+  const metricsEl = $('metrics'), bookBody = $('bookBody'), bookMeta = $('bookMeta');
+  const policyEl = $('policy'), cgMeta = $('cgMeta'), logBody = $('logBody');
+
+  let scenarios = [];
+  let policy = null;
+  const log = [];
+
+  const usd = (n) => n === null || n === undefined || !Number.isFinite(Number(n))
+    ? '—' : '$' + Math.round(Number(n)).toLocaleString('en-US');
+  const num = (n, d = 2) => n === null || n === undefined || !Number.isFinite(Number(n))
+    ? '—' : Number(n).toFixed(d);
+  const bps = (n, d = 2) => n === null || n === undefined || !Number.isFinite(Number(n))
+    ? '—' : Number(n).toFixed(d) + ' bps';
+
+  function meter(value, limit) {
+    if (value === null || value === undefined || !Number.isFinite(Number(value)) || !limit) return '';
+    const pct = Math.max(0, Math.min(100, (Number(value) / limit) * 100));
+    const cls = pct >= 100 ? 'bad' : pct >= 70 ? 'warn' : '';
+    return `<div class="meter ${cls}"><i style="width:${pct.toFixed(1)}%"></i></div>`;
+  }
+
+  function metric(k, v, s = '', extra = '') {
+    return `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div>${extra}<div class="s">${s}</div></div>`;
+  }
+
+  async function loadScenarios() {
+    const res = await fetch('/api/scenarios');
+    const data = await res.json();
+    scenarios = data.scenarios;
+    policy = data.policy;
+
+    scenarioEl.innerHTML = '<option value="live">● Live market (Hyperliquid + CoinGecko)</option>' +
+      scenarios.map((s) => `<option value="${s.id}">${s.title}</option>`).join('');
+    renderPolicy();
+    scenarioEl.value = 'live';
+    syncControls();
+  }
+
+  function renderPolicy() {
+    if (!policy) return;
+    policyEl.innerHTML = [
+      ['depthBandBps', 'band ± bps'],
+      ['maxDivergenceBps', 'max divergence bps'],
+      ['maxSlippageBps', 'max slippage bps'],
+      ['maxBookShareBps', 'max book share bps'],
+      ['maxEl1AgeSeconds', 'max EL1Read age s'],
+      ['maxCgAgeSeconds', 'max CoinGecko age s'],
+      ['minCgVolumeUsd', 'min CG 24h volume'],
+    ].map(([k, label]) => `<span class="chip">${label}: ${k === 'minCgVolumeUsd' ? usd(policy[k]) : policy[k]}</span>`).join('');
+  }
+
+  function syncControls() {
+    const isLive = scenarioEl.value === 'live';
+    sideEl.disabled = !isLive;
+    sizeEl.disabled = !isLive;
+    document.querySelectorAll('.quick button').forEach((b) => { b.disabled = !isLive; });
+    if (isLive) {
+      descEl.textContent = 'Live Hyperliquid Info API book mirror + CoinGecko quote. Your side and size inputs apply.';
+      $('modeNote').textContent = 'Live mode calls Hyperliquid Info API (HyperCore book) and CoinGecko public API.';
+    } else {
+      const s = scenarios.find((x) => x.id === scenarioEl.value);
+      descEl.textContent = s ? s.description + `  (side=${s.side}, size=${usd(s.sizeUsd)})` : '';
+      $('modeNote').textContent = 'Fixture scenario — side and size come from the recorded scenario.';
+    }
+  }
+
+  function renderBook(book) {
+    if (!book || !book.bids) { bookBody.innerHTML = ''; return; }
+    const bids = book.bids.slice(0, 8).map((l) => ({ ...l, side: 'bid' }));
+    const asks = book.asks.slice(0, 8).map((l) => ({ ...l, side: 'ask' }));
+    const rows = [...asks.slice().reverse(), ...bids];
+    bookBody.innerHTML = rows.map((l) => `
+      <tr>
+        <td class="side ${l.side === 'bid' ? 'bid' : 'ask'}">${l.side}</td>
+        <td>${l.px}</td><td>${l.sz}</td><td>${usd(l.px * l.sz)}</td>
+      </tr>`).join('');
+    bookMeta.textContent = `${book.coin || 'HYPE'} · ${book.levels ? book.levels[0] + ' bid / ' + book.levels[1] + ' ask levels' : ''} · book time ${new Date(book.timeMs).toLocaleString()}`;
+  }
+
+  function renderDecision(data) {
+    const d = data.decision;
+    const action = d.action;
+    $('action').textContent = action;
+    $('action').className = 'action ' + action;
+    $('reason').textContent = d.reason;
+    $('stamp').textContent = data.mode === 'live' ? 'live' : (data.mode === 'fixture' ? 'fixture' : '');
+
+    const reqTxt = `${d.side === 'buy' ? 'Buy' : 'Sell'} ${usd(d.requestedSizeUsd)}`;
+    if (action === 'ALLOW') {
+      $('decisionLine').innerHTML = `${reqTxt} → <strong>approved ${usd(d.approvedSizeUsd)}</strong> at expected slippage ${num(d.slippageBps)} bps.`;
+    } else if (action === 'REDUCE') {
+      $('decisionLine').innerHTML = `${reqTxt} → <strong>right-sized to ${usd(d.approvedSizeUsd)}</strong> (cap ${usd(d.capSizeUsd)}, slippage ${num(d.slippageBps)} bps).`;
+    } else {
+      $('decisionLine').innerHTML = `${reqTxt} → <strong>paused</strong>: ${d.reason.replaceAll('_', ' ').toLowerCase()}.`;
+    }
+
+    const p = d.policy || policy || {};
+    metricsEl.innerHTML = [
+      metric('HyperCore mark', d.markPrice === null ? '—' : '$' + num(d.markPrice, 4), `spread ${num(d.spreadBps)} bps`),
+      metric('CoinGecko price', d.cgPrice === null ? '—' : '$' + num(d.cgPrice, 4), 'independent spot check'),
+      metric('Divergence', bps(d.divergenceBps), `limit ${p.maxDivergenceBps} bps`, meter(d.divergenceBps, p.maxDivergenceBps)),
+      metric('Expected slippage', bps(d.slippageBps), `limit ${p.maxSlippageBps} bps`, meter(d.slippageBps, p.maxSlippageBps)),
+      metric('Depth ±' + (p.depthBandBps ?? 50) + ' bps', usd(d.depthUsd), `bid ${usd(d.bidDepthUsd)} · ask ${usd(d.askDepthUsd)}`),
+      metric('Size cap (' + ((p.maxBookShareBps ?? 0) / 100) + '% of depth)', usd(d.capSizeUsd), 'max share of resting depth'),
+      metric('EL1Read age', num(d.el1AgeSeconds, 1) + ' s', `limit ${p.maxEl1AgeSeconds} s`, meter(d.el1AgeSeconds, p.maxEl1AgeSeconds)),
+      metric('CoinGecko age', num(d.cgAgeSeconds, 1) + ' s', `limit ${p.maxCgAgeSeconds} s`, meter(d.cgAgeSeconds, p.maxCgAgeSeconds)),
+    ].join('');
+
+    cgMeta.textContent = data.cg
+      ? `${data.cg.coinId || 'hyperliquid'} · $${num(data.cg.priceUsd, 4)} · 24h vol ${usd(data.cg.volume24hUsd)} · 24h ${num(data.cg.change24hPct, 2)}% · last_updated ${data.cg.lastUpdated || '—'}`
+      : '—';
+
+    renderBook(data.book);
+
+    log.unshift({
+      t: new Date().toLocaleTimeString(),
+      scenario: data.scenarioTitle || data.scenario,
+      request: `${d.side} ${usd(d.requestedSizeUsd)}`,
+      action,
+      reason: d.reason,
+      approved: usd(d.approvedSizeUsd),
+    });
+    logBody.innerHTML = log.slice(0, 12).map((r) => `
+      <tr><td>${r.t}</td><td>${r.scenario}</td><td>${r.request}</td>
+      <td style="font-weight:700">${r.action}</td><td class="mono">${r.reason}</td><td>${r.approved}</td></tr>`).join('');
+  }
+
+  async function evaluate() {
+    const q = new URLSearchParams({ scenario: scenarioEl.value });
+    if (scenarioEl.value === 'live') {
+      q.set('side', sideEl.value);
+      q.set('sizeUsd', sizeEl.value || '0');
+    }
+    $('evaluateBtn').disabled = true;
+    try {
+      const res = await fetch('/api/state?' + q.toString());
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'request failed');
+      renderDecision(data);
+    } catch (err) {
+      $('decisionLine').innerHTML = `<span class="err">Error: ${err.message}</span>`;
+    } finally {
+      $('evaluateBtn').disabled = false;
+    }
+  }
+
+  scenarioEl.addEventListener('change', syncControls);
+  $('evaluateBtn').addEventListener('click', evaluate);
+  document.querySelectorAll('.quick button').forEach((b) => {
+    b.addEventListener('click', () => { sizeEl.value = b.dataset.size; });
+  });
+
+  loadScenarios().then(evaluate).catch((err) => {
+    descEl.textContent = 'Failed to load scenarios: ' + err.message;
+  });
+})();
+</script>
+</body>
+</html>

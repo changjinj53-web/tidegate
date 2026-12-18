@@ -1,0 +1,17 @@
+{
+  "name": "tidegate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tidegate — a non-custodial rebalance guard for HYPE liquidity on Elysium (Kinetiq L2), reading HyperCore state via the EL1Read precompile and cross-checking CoinGecko.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/demo.mjs",
+    "live": "node src/live.mjs",
+    "serve": "node src/server.mjs"
+  },
+  "license": "MIT"
+}

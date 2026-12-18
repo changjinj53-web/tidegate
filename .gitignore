@@ -1,0 +1,17 @@
+# Foundry build output
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Node
+node_modules/
+
+# env & secrets (never commit keys)
+.env
+.env.*
+*.key
+
+# OS / editor
+.DS_Store
+*.swp

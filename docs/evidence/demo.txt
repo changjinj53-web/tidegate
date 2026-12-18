@@ -1,0 +1,65 @@
+Tidegate — rebalance guard scenario run (recorded 2026-12-18 fixtures)
+====================================================================================================
+
+[PASS] Baseline — sell $25,000 HYPE
+       A healthy $143.7k bid depth, CoinGecko agrees within ~2 bps, slippage 0.3 bps → ALLOW
+       side=sell requested=$25,000 approved=$25,000 action=ALLOW reason=OK (expected ALLOW)
+       mark=62.9645 cg=62.9500 divergence=2.30bps slippage=0.31bps depth=$143,668 cap=$35,917
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] Baseline — buy $5,000 HYPE
+       The ask side is thinner ($36.0k within ±50 bps); a $5k buy fits its 25% depth cap → ALLOW
+       side=buy requested=$5,000 approved=$5,000 action=ALLOW reason=OK (expected ALLOW)
+       mark=62.9645 cg=62.9500 divergence=2.30bps slippage=0.47bps depth=$35,967 cap=$8,992
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] CoinGecko shock +2%
+       Independent price jumps 2% away from the HyperCore mark (188 bps > 100 bps) → PAUSE (DIVERGENCE)
+       side=sell requested=$25,000 approved=$0 action=PAUSE reason=DIVERGENCE (expected PAUSE)
+       mark=62.9645 cg=64.2090 divergence=197.65bps slippage=—bps depth=— cap=—
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] Book liquidity dries up (10%)
+       Bid depth falls to ~$14.4k; the 25% depth cap right-sizes the rebalance → REDUCE
+       side=sell requested=$25,000 approved=$3,592 action=REDUCE reason=OK (expected REDUCE)
+       mark=62.9645 cg=62.9500 divergence=2.30bps slippage=0.55bps depth=$14,367 cap=$3,592
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] Oversized request ($200,000)
+       The request is larger than 25% of resting bid depth; approved size is capped at ~$35.9k → REDUCE
+       side=sell requested=$200,000 approved=$35,917 action=REDUCE reason=OK (expected REDUCE)
+       mark=62.9645 cg=62.9500 divergence=2.30bps slippage=0.55bps depth=$143,668 cap=$35,917
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] Stale EL1Read feed (120 s old)
+       The HyperCore snapshot is older than the 60 s freshness bound → PAUSE (STALE_EL1READ)
+       side=sell requested=$25,000 approved=$0 action=PAUSE reason=STALE_EL1READ (expected PAUSE)
+       mark=62.9645 cg=— divergence=—bps slippage=—bps depth=— cap=—
+       el1Age=125.0s cgAge=—s spread=0.16bps
+
+[PASS] Stale CoinGecko quote (400 s old)
+       The independent quote is older than the 300 s bound → PAUSE (STALE_COINGECKO)
+       side=sell requested=$25,000 approved=$0 action=PAUSE reason=STALE_COINGECKO (expected PAUSE)
+       mark=62.9645 cg=62.9500 divergence=—bps slippage=—bps depth=— cap=—
+       el1Age=5.0s cgAge=400.0s spread=0.16bps
+
+[PASS] CoinGecko volume dries up
+       24h volume falls to $1M, below the $10M liquidity floor → PAUSE (LOW_VOLUME)
+       side=sell requested=$25,000 approved=$0 action=PAUSE reason=LOW_VOLUME (expected PAUSE)
+       mark=62.9645 cg=62.9500 divergence=2.30bps slippage=—bps depth=— cap=—
+       el1Age=5.0s cgAge=82.1s spread=0.16bps
+
+[PASS] Book gap: asks 0.8% above bids
+       The spread itself eats the 30 bps slippage budget → PAUSE (SLIPPAGE)
+       side=buy requested=$25,000 approved=$0 action=PAUSE reason=SLIPPAGE (expected PAUSE)
+       mark=63.2164 cg=62.9500 divergence=42.13bps slippage=40.42bps depth=$36,255 cap=$9,064
+       el1Age=5.0s cgAge=82.1s spread=79.84bps
+
+[PASS] Zero-size request
+       A guard must reject a meaningless request → PAUSE (INVALID_INPUT)
+       side=sell requested=$0 approved=$0 action=PAUSE reason=INVALID_INPUT (expected PAUSE)
+       mark=— cg=— divergence=—bps slippage=—bps depth=— cap=—
+       el1Age=—s cgAge=—s spread=—bps
+
+====================================================================================================
+10/10 scenarios matched their expected action.

@@ -1,0 +1,230 @@
+TAP version 13
+# Subtest: fetchHyperliquidBook posts an l2Book request and returns a normalized book
+ok 1 - fetchHyperliquidBook posts an l2Book request and returns a normalized book
+  ---
+  duration_ms: 41.143469
+  ...
+# Subtest: fetchHyperliquidBook throws on HTTP errors
+ok 2 - fetchHyperliquidBook throws on HTTP errors
+  ---
+  duration_ms: 0.591331
+  ...
+# Subtest: fetchHyperliquidContext finds the coin in the universe and reads markPx
+ok 3 - fetchHyperliquidContext finds the coin in the universe and reads markPx
+  ---
+  duration_ms: 0.46977
+  ...
+# Subtest: fetchCoinGeckoQuote combines /simple/price and /coins/<id>
+ok 4 - fetchCoinGeckoQuote combines /simple/price and /coins/<id>
+  ---
+  duration_ms: 1.016771
+  ...
+# Subtest: fetchCoinGeckoQuote sends the key under the right header for demo vs pro
+ok 5 - fetchCoinGeckoQuote sends the key under the right header for demo vs pro
+  ---
+  duration_ms: 1.282401
+  ...
+# Subtest: fetchCoinGeckoQuote surfaces HTTP errors
+ok 6 - fetchCoinGeckoQuote surfaces HTTP errors
+  ---
+  duration_ms: 0.78982
+  ...
+# Subtest: findElysiumOnchainNetwork locates Elysium among indexed networks
+ok 7 - findElysiumOnchainNetwork locates Elysium among indexed networks
+  ---
+  duration_ms: 0.711341
+  ...
+# Subtest: findElysiumOnchainNetwork returns null when Elysium is not indexed
+ok 8 - findElysiumOnchainNetwork returns null when Elysium is not indexed
+  ---
+  duration_ms: 0.56986
+  ...
+# Subtest: fetchOnchainPools returns the data array
+ok 9 - fetchOnchainPools returns the data array
+  ---
+  duration_ms: 0.659311
+  ...
+# Subtest: encodeSnapshotCall builds selector + four 32-byte words
+ok 10 - encodeSnapshotCall builds selector + four 32-byte words
+  ---
+  duration_ms: 1.22408
+  ...
+# Subtest: encodeSnapshotCall encodes isBuy=false as 0 and rejects out-of-range inputs
+ok 11 - encodeSnapshotCall encodes isBuy=false as 0 and rejects out-of-range inputs
+  ---
+  duration_ms: 0.4719
+  ...
+# Subtest: decodeSnapshotResult reads the eight words and their 18-decimal views
+ok 12 - decodeSnapshotResult reads the eight words and their 18-decimal views
+  ---
+  duration_ms: 0.38203
+  ...
+# Subtest: decodeSnapshotResult rejects short data
+ok 13 - decodeSnapshotResult rejects short data
+  ---
+  duration_ms: 0.30612
+  ...
+# Subtest: readEl1Snapshot sends eth_call to the precompile and decodes the answer
+ok 14 - readEl1Snapshot sends eth_call to the precompile and decodes the answer
+  ---
+  duration_ms: 41.215809
+  ...
+# Subtest: readEl1Snapshot fails loudly on RPC errors and empty results
+ok 15 - readEl1Snapshot fails loudly on RPC errors and empty results
+  ---
+  duration_ms: 0.784121
+  ...
+# Subtest: every recorded scenario lands on its expected action
+ok 16 - every recorded scenario lands on its expected action
+  ---
+  duration_ms: 2.475432
+  ...
+# Subtest: baseline: $25k sell is ALLOWED with the expected evidence
+ok 17 - baseline: $25k sell is ALLOWED with the expected evidence
+  ---
+  duration_ms: 0.380631
+  ...
+# Subtest: shock: a 2% CoinGecko divergence PAUSEs on DIVERGENCE
+ok 18 - shock: a 2% CoinGecko divergence PAUSEs on DIVERGENCE
+  ---
+  duration_ms: 1.532771
+  ...
+# Subtest: thin book: right-sizes the rebalance to 25% of resting depth
+ok 19 - thin book: right-sizes the rebalance to 25% of resting depth
+  ---
+  duration_ms: 0.18805
+  ...
+# Subtest: oversized request: capped at maxBookShareBps of bid depth
+ok 20 - oversized request: capped at maxBookShareBps of bid depth
+  ---
+  duration_ms: 0.30194
+  ...
+# Subtest: stale EL1Read snapshot (120 s) PAUSEs on STALE_EL1READ
+ok 21 - stale EL1Read snapshot (120 s) PAUSEs on STALE_EL1READ
+  ---
+  duration_ms: 0.15048
+  ...
+# Subtest: stale CoinGecko quote (400 s) PAUSEs on STALE_COINGECKO
+ok 22 - stale CoinGecko quote (400 s) PAUSEs on STALE_COINGECKO
+  ---
+  duration_ms: 0.12889
+  ...
+# Subtest: low CoinGecko volume PAUSEs on LOW_VOLUME
+ok 23 - low CoinGecko volume PAUSEs on LOW_VOLUME
+  ---
+  duration_ms: 0.15218
+  ...
+# Subtest: wide spread PAUSEs on SLIPPAGE
+ok 24 - wide spread PAUSEs on SLIPPAGE
+  ---
+  duration_ms: 0.25115
+  ...
+# Subtest: zero-size request PAUSEs on INVALID_INPUT
+ok 25 - zero-size request PAUSEs on INVALID_INPUT
+  ---
+  duration_ms: 0.19616
+  ...
+# Subtest: missing or malformed inputs fail closed
+ok 26 - missing or malformed inputs fail closed
+  ---
+  duration_ms: 0.21556
+  ...
+# Subtest: policy overrides are honoured (tighter divergence blocks the baseline)
+ok 27 - policy overrides are honoured (tighter divergence blocks the baseline)
+  ---
+  duration_ms: 0.13716
+  ...
+# Subtest: policy can tighten the slippage budget
+ok 28 - policy can tighten the slippage budget
+  ---
+  duration_ms: 0.22573
+  ...
+# Subtest: freshness boundary: exactly maxEl1AgeSeconds is still allowed, one second more is not
+ok 29 - freshness boundary: exactly maxEl1AgeSeconds is still allowed, one second more is not
+  ---
+  duration_ms: 0.231511
+  ...
+# Subtest: evaluation does not mutate the input book or quote
+ok 30 - evaluation does not mutate the input book or quote
+  ---
+  duration_ms: 0.84433
+  ...
+# Subtest: liveState evaluates a fresh book + CoinGecko quote end to end
+ok 31 - liveState evaluates a fresh book + CoinGecko quote end to end
+  ---
+  duration_ms: 26.698409
+  ...
+# Subtest: liveState pauses when the book snapshot is older than 60 s
+ok 32 - liveState pauses when the book snapshot is older than 60 s
+  ---
+  duration_ms: 1.124381
+  ...
+# Subtest: liveState still works when the display-only context call fails
+ok 33 - liveState still works when the display-only context call fails
+  ---
+  duration_ms: 1.298731
+  ...
+# Subtest: normalizeBook turns Hyperliquid l2Book into sorted numeric levels
+ok 34 - normalizeBook turns Hyperliquid l2Book into sorted numeric levels
+  ---
+  duration_ms: 1.149241
+  ...
+# Subtest: normalizeBook re-sorts a mis-ordered book
+ok 35 - normalizeBook re-sorts a mis-ordered book
+  ---
+  duration_ms: 1.184061
+  ...
+# Subtest: midPrice is the average of the top of book
+ok 36 - midPrice is the average of the top of book
+  ---
+  duration_ms: 0.15879
+  ...
+# Subtest: bookMetrics computes mid, spread and ±50 bps resting depth from the fixture
+ok 37 - bookMetrics computes mid, spread and ±50 bps resting depth from the fixture
+  ---
+  duration_ms: 0.25458
+  ...
+# Subtest: bookMetrics respects a narrower depth band
+ok 38 - bookMetrics respects a narrower depth band
+  ---
+  duration_ms: 0.23256
+  ...
+# Subtest: expectedSlippageBps walks the ask side for buys
+ok 39 - expectedSlippageBps walks the ask side for buys
+  ---
+  duration_ms: 0.257361
+  ...
+# Subtest: expectedSlippageBps walks the bid side for sells
+ok 40 - expectedSlippageBps walks the bid side for sells
+  ---
+  duration_ms: 0.1465
+  ...
+# Subtest: expectedSlippageBps reports insufficient when the visible book runs out
+ok 41 - expectedSlippageBps reports insufficient when the visible book runs out
+  ---
+  duration_ms: 0.21847
+  ...
+# Subtest: divergenceBps measures both directions against the reference
+ok 42 - divergenceBps measures both directions against the reference
+  ---
+  duration_ms: 0.29416
+  ...
+# Subtest: sizeCapUsd is a share of resting depth
+ok 43 - sizeCapUsd is a share of resting depth
+  ---
+  duration_ms: 0.21297
+  ...
+# Subtest: book helpers fail loudly on empty or invalid books
+ok 44 - book helpers fail loudly on empty or invalid books
+  ---
+  duration_ms: 0.210301
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 204.242626
