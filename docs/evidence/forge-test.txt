@@ -9,7 +9,7 @@ Ran 8 tests for test/GuardMath.t.sol:GuardMathTest
 [PASS] testDivergenceTwoPercentUp() (gas: 655)
 [PASS] testIsStaleBothDirections() (gas: 1398)
 [PASS] testSizeCapIsShareOfDepth() (gas: 1139)
-Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.96ms (1.88ms CPU time)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.19ms (424.69µs CPU time)
 
 Ran 28 tests for test/TideGuard.t.sol:TideGuardTest
 [PASS] testBaselineAllowBuy() (gas: 52894)
@@ -40,6 +40,6 @@ Ran 28 tests for test/TideGuard.t.sol:TideGuardTest
 [PASS] testThinBookReducesToCap() (gas: 173906)
 [PASS] testZeroPriceQuoteReverts() (gas: 32512)
 [PASS] testZeroSizePauses() (gas: 7931)
-Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 4.81ms (1.56ms CPU time)
+Suite result: ok. 28 passed; 0 failed; 0 skipped; finished in 2.83ms (1.81ms CPU time)
 
-Ran 2 test suites in 16.62ms (6.77ms CPU time): 36 tests passed, 0 failed, 0 skipped (36 total tests)
+Ran 2 test suites in 12.37ms (4.01ms CPU time): 36 tests passed, 0 failed, 0 skipped (36 total tests)

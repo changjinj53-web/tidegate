@@ -97,6 +97,8 @@ export function evaluateGuard({ book, cg, side = 'sell', sizeUsd, nowMs, policy 
     askDepthUsd: null,
     el1AgeSeconds: null,
     cgAgeSeconds: null,
+    naiveSlippageBps: null,
+    naiveFillable: false,
     policy: p,
     evaluatedAtMs: now,
   };
@@ -139,6 +141,17 @@ export function evaluateGuard({ book, cg, side = 'sell', sizeUsd, nowMs, policy 
   result.spreadBps = metrics.spreadBps;
   result.bidDepthUsd = metrics.bidDepthUsd;
   result.askDepthUsd = metrics.askDepthUsd;
+
+  // Unguarded counterfactual: what the full request would pay against this book
+  // (shown next to the guard decision as the loss the guard avoided).
+  try {
+    const naive = expectedSlippageBps(norm, side, size);
+    result.naiveFillable = naive.sufficient;
+    result.naiveSlippageBps = naive.sufficient ? naive.slippageBps : null;
+  } catch {
+    result.naiveFillable = false;
+    result.naiveSlippageBps = null;
+  }
 
   // 1. Freshness of the HyperCore read (EL1Read stamps every response) -----
   const el1Age = (now - norm.timeMs) / 1000;

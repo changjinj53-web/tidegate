@@ -46,7 +46,11 @@ cd tidegate && npm run demo
   > "Bid depth collapses to fourteen thousand dollars. Tidegate doesn't reject blindly — it
   > right-sizes the rebalance to a quarter of the resting depth and re-reads slippage at
   > that size."
-- **Oversized request ($200,000)** → `REDUCE` to $35,917.
+- **Oversized request ($200,000)** → `REDUCE` to $35,917; next to it the **Unguarded full size**
+  tile shows the book cannot fill the request at all (slippage if sent: "book cannot fill").
+- (Build window) **Chaos Button run** — one click plays ALLOW → thin-depth REDUCE → divergence
+  PAUSE → recovery ALLOW in ~90 seconds and ends on the `DecisionLogged` receipt with
+  "estimated slippage saved vs unguarded: $X".
 - **Stale EL1Read feed (120 s old)** → `PAUSE · STALE_EL1READ`; **Stale CoinGecko quote** →
   `PAUSE · STALE_COINGECKO`.
   > "Anything older than the freshness bound is treated as unknown — fail closed."
@@ -54,7 +58,7 @@ cd tidegate && npm run demo
 ### 2:15 – 2:40 · Code & tests (cut to terminal)
 
 ```bash
-npm test                       # 44 node tests, 44 pass
+npm test                       # 45 node tests, 45 pass
 cd contracts && forge test     # 36 Foundry tests, 36 pass
 ```
 > "Thirty-six Foundry tests and forty-four node tests cover the math, the allow, reduce and

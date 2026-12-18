@@ -95,9 +95,10 @@ src/
   live.mjs                     live run (npm run live)
   server.mjs + web/index.html  zero-dependency dashboard (npm run serve)
 fixtures/                      recorded 2026-12-18 01:21 UTC: HYPE l2Book, CoinGecko quote
-test/                          44 node:test unit + integration tests
+test/                          45 node:test unit + integration tests
 docs/ARCHITECTURE.md           design rationale, trust model, failure modes
-docs/DEMO_SCRIPT.md            ≤3-minute video script
+docs/DEMO_SCRIPT.md            ≤3-minute video script (incl. Chaos run)
+docs/MUSE_REVIEW.md            muse.ai critique and how Tidegate responds
 SUBMISSION.md                  English submission draft (main track + CoinGecko bounty)
 ```
 
@@ -106,7 +107,7 @@ SUBMISSION.md                  English submission draft (main track + CoinGecko 
 Requires **Node.js ≥ 20** (no npm install needed — zero dependencies) and, for contract tests, **Foundry** (`forge`).
 
 ```bash
-npm test                  # 44 node:test tests, offline (fixtures included)
+npm test                  # 45 node:test tests, offline (fixtures included)
 npm run demo              # 10 deterministic scenarios over recorded data → 10/10 expected actions
 npm run live              # live: Hyperliquid Info API book + CoinGecko quote → decision
 npm run serve             # dashboard on http://127.0.0.1:3000
@@ -137,7 +138,7 @@ Optional environment variables: `COINGECKO_API_KEY` + `COINGECKO_PLAN=demo|pro|a
 
 ```
 $ npm test
-# tests 44  # pass 44  # fail 0
+# tests 45  # pass 45  # fail 0
 
 $ cd contracts && forge test -vv
 # Ran 8 tests ... GuardMathTest: 8 passed; 0 failed
@@ -191,7 +192,7 @@ Done (pre-hackathon foundation, 2026-12-18):
 
 - [x] Product design, decision policy, trust model
 - [x] Solidity guard + math + mocks, 36 Foundry tests passing
-- [x] JS mirror engine, adapters, recorded fixtures, 44 node tests passing
+- [x] JS mirror engine, adapters, recorded fixtures, 45 node tests passing
 - [x] Scenario demo + live demo + zero-dependency dashboard
 - [x] Provisional EL1Read interface + ABI encoder/reader (isolated seam)
 - [x] English submission draft (`SUBMISSION.md`) and 3-minute video script

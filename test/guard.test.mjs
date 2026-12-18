@@ -162,3 +162,20 @@ test('evaluation does not mutate the input book or quote', () => {
   assert.deepEqual(s.book, bookCopy);
   assert.deepEqual(s.cg, cgCopy);
 });
+
+test('unguarded counterfactual is reported (what the full request would have paid)', () => {
+  const base = evalScenario('baseline');
+  assert.equal(base.naiveFillable, true);
+  assert.ok(Math.abs(base.naiveSlippageBps - 0.3097) < 0.01);
+
+  const wide = evalScenario('wide-spread');
+  assert.equal(wide.naiveFillable, true);
+  assert.ok(wide.naiveSlippageBps > 30);
+
+  const oversize = evalScenario('oversized');
+  assert.equal(oversize.naiveFillable, false);
+  assert.equal(oversize.naiveSlippageBps, null);
+
+  const thin = evalScenario('thin-book');
+  assert.equal(thin.naiveFillable, false); // $25k cannot be filled by a ~$14k visible book
+});

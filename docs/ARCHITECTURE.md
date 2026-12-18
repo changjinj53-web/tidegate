@@ -99,6 +99,8 @@ markPrice18, cgPrice18, divergenceBps, slippageBps, coreTimestamp)`, `CoinGeckoQ
 - **Top-20 fixture slice.** Recorded fixtures contain the top 20 levels per side; the on-chain
   EL1Read returns full book depth. Fixture depth numbers ($143.7k bid / $36.0k ask) are therefore
   a conservative slice, not the whole book.
+- **Flash liquidity / spoofed depth.** One ±50 bps snapshot can be transient. Build-window
+  extension: require depth to persist across two snapshots (consecutive blocks / ≥N ms).
 - **Provisional EL1Read ABI.** See README §"Provisional EL1Read interface".
 - **Not audited.** Prototype only; no real funds.
 
@@ -112,7 +114,7 @@ markPrice18, cgPrice18, divergenceBps, slippageBps, coreTimestamp)`, `CoinGeckoQ
   slippage pause, cap slippage still too high, keeper-only / monotonic / zero-price quote,
   execute approved size not request, paused rebalance revert, executor-only, permissionless
   checkAndLog, owner-only policy, share > 100% rejected, tighter policy takes effect.
-- **node:test (44 tests)** — math vs. recorded fixture, all 10 scenarios' expected actions,
+- **node:test (45 tests)** — math vs. recorded fixture, all 10 scenarios' expected actions,
   boundary & fail-closed cases, policy overrides, immutability, adapters with injected fetch
   (Hyperliquid book/context, CoinGecko price/volume/headers/on-chain helpers), EL1Read ABI
   encode/decode + `eth_call` round-trip, live flow with fake fetch.

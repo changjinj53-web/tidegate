@@ -304,6 +304,7 @@
       metric('CoinGecko price', d.cgPrice === null ? '—' : '$' + num(d.cgPrice, 4), 'independent spot check'),
       metric('Divergence', bps(d.divergenceBps), `limit ${p.maxDivergenceBps} bps`, meter(d.divergenceBps, p.maxDivergenceBps)),
       metric('Expected slippage', bps(d.slippageBps), `limit ${p.maxSlippageBps} bps`, meter(d.slippageBps, p.maxSlippageBps)),
+      metric('Unguarded full size', d.naiveSlippageBps === null ? (d.naiveFillable === false ? 'book cannot fill' : '—') : bps(d.naiveSlippageBps), d.naiveFillable ? 'slippage if the full request were sent' : 'unguarded would sweep past visible depth'),
       metric('Depth ±' + (p.depthBandBps ?? 50) + ' bps', usd(d.depthUsd), `bid ${usd(d.bidDepthUsd)} · ask ${usd(d.askDepthUsd)}`),
       metric('Size cap (' + ((p.maxBookShareBps ?? 0) / 100) + '% of depth)', usd(d.capSizeUsd), 'max share of resting depth'),
       metric('EL1Read age', num(d.el1AgeSeconds, 1) + ' s', `limit ${p.maxEl1AgeSeconds} s`, meter(d.el1AgeSeconds, p.maxEl1AgeSeconds)),

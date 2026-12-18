@@ -35,7 +35,7 @@ Existing guardrails are either push oracles (update cost, lag, one source) or of
 
 - **`TideGuard` (Solidity)** — an on-chain guard with a small risk policy: max divergence between the HyperCore mark and CoinGecko (100 bps), max slippage (30 bps), max share of resting depth (25%), freshness bounds (60 s EL1Read / 300 s CoinGecko), and a $10M CoinGecko 24h-volume floor. `evaluate()` returns **ALLOW / REDUCE / PAUSE** plus the evidence and a reason code; `rebalance()` executes only the *approved* size and emits `DecisionLogged` as an on-chain audit trace. Fail-closed everywhere: a reverting precompile, missing quote, stale stamp, or failed second read → `PAUSE`.
 - **Off-chain mirror + dashboard (`src/`, `web/`)** — the same decision table in JavaScript, offline scenarios over recorded market data, a live mode (Hyperliquid Info API mirror of the same HyperCore book + CoinGecko), and a zero-dependency dashboard that shows the book, both prices, depth, expected slippage, and the decision in one screen. A "simulate market shock / thin book / stale feed" selector shows the guard flipping from ALLOW to PAUSE/REDUCE.
-- **Tests** — 36 Foundry tests (math, allow/reduce/pause paths, fail-closed behaviour, role auth, policy bounds) and 44 `node:test` unit/integration tests (math vs. fixture, decision matrix, adapters with injected fetches, EL1Read ABI round-trip, live flow).
+- **Tests** — 36 Foundry tests (math, allow/reduce/pause paths, fail-closed behaviour, role auth, policy bounds) and 45 `node:test` unit/integration tests (math vs. fixture, decision matrix, adapters with injected fetches, EL1Read ABI round-trip, live flow).
 
 ## How it works
 
