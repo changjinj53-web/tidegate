@@ -1,6 +1,6 @@
 # Muse.ai review — Tidegate (2026-12-18 10:33 KST)
 
-Asked muse.ai (connected at changjinj53@gmail.com) for a short critique of the Tidegate
+Asked muse.ai (connected via a Google account) for a short critique of the Tidegate
 idea against the Elysium Precompiles Hackathon judging rubric (Delivery 40 · Design
 rationale 25 · Usefulness 25 · Intuitiveness 10) and the CoinGecko bounty rubric
 (integration depth 40 · product value 30 · Elysium onchain data 20 · execution/demo 10).

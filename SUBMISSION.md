@@ -14,7 +14,7 @@
 | Team name | `[TO FILL — e.g. Tidegate]` |
 | Team lead | Changjin Jung — TAIKAI profile `[TO FILL]` — GitHub [@changjinj53-web](https://github.com/changjinj53-web) |
 | Team members | Solo (1 of allowed 1–5) `[confirm]` |
-| Contact | changjinj53@gmail.com (keep private; team-lead form only) |
+| Contact | [TO FILL in TAIKAI team-lead form] (keep private; team-lead form only) |
 
 ---
 
